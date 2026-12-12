@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minuit | Paris after dark</title>
+<meta name="description" content="Minuit, a weekly guide to Paris after dark: live music, late food, cinema and talks. Concept design with fictional events.">
+<meta name="theme-color" content="#160A2E">
+<script>document.documentElement.classList.add('fx-js')</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23160A2E'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23F4EDE4'/%3E%3Ccircle cx='20' cy='13' r='8' fill='%23160A2E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#FF5A1F}
+html{scroll-behavior:smooth}
+.slide-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none}
+.chip{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid #5A4A7E;background:transparent;color:#F4EDE4;font-family:'Space Grotesk',sans-serif;font-size:15px}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:#160A2E;font-weight:500}
+.dot{display:inline-flex;align-items:center;width:64px;height:44px;padding:0;border:0;background:transparent}
+.dot span{display:block;width:100%;height:3px;background:#3A2A5E;transition:background .3s}
+.dot[aria-current="true"] span{background:var(--accent)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;padding:22px 12px;border-bottom:1px solid #3A2A5E}
+.row-date{flex:0 0 72px;text-align:center}
+.row-day{margin:0;font-size:14px;color:#B9A9D6}
+.row-num{margin:2px 0 0;font-family:Anton,sans-serif;font-size:40px;line-height:1}
+.row-time{flex:0 0 64px;margin:0;font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--accent)}
+.row-main{flex:999 1 280px;min-width:0}
+.row-main h3{margin:0;font-size:22px;font-weight:700;letter-spacing:-.01em}
+.row-main p{margin:6px 0 0;font-size:15px;color:#B9A9D6}
+.row-cat{flex:0 0 auto;padding:6px 12px;border:1px solid #5A4A7E;border-radius:4px;font-size:13px;color:#D9CDEB}
+.row-price{flex:0 0 64px;margin:0;font-size:15px;text-align:right}
+.save{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #5A4A7E;background:transparent;color:#F4EDE4;font-family:'Space Grotesk',sans-serif;font-size:15px}
+.save svg path{fill:none;stroke:currentColor;stroke-width:1.4}
+.save[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:#160A2E;font-weight:500}
+.save[aria-pressed="true"] svg path{fill:currentColor}
+.empty{padding:40px 12px;color:#B9A9D6}
+body{margin:0;background:#160A2E}
+a{color:#F4EDE4;text-decoration:none}a:hover{color:#FF8A5B}
+.card{transition:transform .25s ease}.card:hover{transform:rotate(0deg) translateY(-6px) !important}
+.row:hover{background:#21113F}
+button{font:inherit;cursor:pointer}
+input::placeholder{color:#8F7FB0}
+[data-fx="viewport"] img{-webkit-user-drag:none;pointer-events:none}
+[data-fx="viewport"]:focus-visible{outline:2px solid #FF8A5B}
+@media (max-width:760px){[data-fx-deco]{display:none}}
+html.fx-js [data-reveal]{opacity:0;translate:0 32px;transition:opacity .9s cubic-bezier(.2,.7,.2,1),translate .9s cubic-bezier(.2,.7,.2,1)}
+html.fx-js [data-reveal].is-in{opacity:1;translate:0 0}
+html.fx-js .card[data-reveal]{transition:opacity .9s cubic-bezier(.2,.7,.2,1),translate .9s cubic-bezier(.2,.7,.2,1),transform .25s ease}
+@keyframes rowIn{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+.row{animation:rowIn .6s cubic-bezier(.2,.7,.2,1) both}
+[data-fx="nav"]{position:sticky;top:0;z-index:50;transition:transform .35s ease,padding .3s ease}
+[data-fx="nav"].nav-solid{padding-top:14px !important;padding-bottom:14px !important;background:#160A2E;box-shadow:0 0 0 100vmax #160A2E,0 1px 0 100vmax #3A2A5E;clip-path:inset(0 -100vmax -1px)}
+[data-fx="nav"].nav-hide{transform:translateY(-110%)}
+section[id]{scroll-margin-top:84px}
+[data-magnetic]{will-change:transform}
+@media (prefers-reduced-motion:reduce){html.fx-js [data-reveal]{opacity:1;translate:none;transition:none}.row{animation:none}[data-fx="nav"]{transition:none}}
+@keyframes tw{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:.75;transform:scale(1)}}
+.tw{position:absolute;animation:tw 3s ease-in-out infinite;filter:drop-shadow(0 0 2px rgba(255,231,194,.7)) drop-shadow(0 0 5px rgba(255,138,91,.35))}
+@keyframes shoot{0%,62%{transform:translate(0,0) rotate(-18deg);opacity:0}64%{opacity:.7}74%,100%{transform:translate(-460px,150px) rotate(-18deg);opacity:0}}
+.shoot{position:absolute;width:70px;height:1px;border-radius:1px;background:linear-gradient(90deg,rgba(255,231,194,.8),rgba(255,231,194,0));box-shadow:0 0 4px rgba(255,138,91,.5);animation:shoot 9s ease-in infinite;opacity:0}
+@media (prefers-reduced-motion:reduce){.tw,.shoot{animation:none}.shoot{display:none}}
+</style>
+</head>
+<body>
+<div data-fx-root style="background: #160A2E; color: #F4EDE4; font-family: 'Space Grotesk', system-ui, sans-serif; min-height: 100vh; overflow-x: clip">
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position: absolute; width: 0; height: 0; overflow: hidden">
+<defs>
+<filter id="fx-liquid-title" x="-12%" y="-40%" width="124%" height="180%" color-interpolation-filters="sRGB">
+<feTurbulence data-fx="title-turb" type="fractalNoise" baseFrequency="0.006 0.018" numOctaves="2" seed="7" result="noise"></feTurbulence>
+<feDisplacementMap data-fx="title-disp" in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+</filter>
+<filter id="fx-liquid-swipe" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+<feTurbulence data-fx="swipe-turb" type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="3" result="noise"></feTurbulence>
+<feDisplacementMap data-fx="swipe-disp" in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+</filter>
+</defs>
+</svg>
+<div style="max-width: 1360px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px)">
+
+<header data-fx="nav" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 28px 0">
+<a href="#top" style="font-family: Anton, sans-serif; font-size: 28px; letter-spacing: 0.04em; color: #F4EDE4">MINUIT<span style="color: var(--accent)">.</span></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 28px; font-family: 'Space Grotesk', sans-serif; font-size: 15px">
+<a href="#agenda" style="color: #F4EDE4; border-bottom: 2px solid var(--accent); padding-bottom: 4px">Agenda</a>
+<a href="#tonight" style="color: #B9A9D6">Tonight</a>
+<a href="#agenda" style="color: #B9A9D6">Venues</a>
+<a href="#newsletter" style="color: #B9A9D6">Newsletter</a>
+</nav>
+<a href="#agenda" data-magnetic style="display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 22px; border: 1px solid #F4EDE4; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-size: 15px">Plan tonight <svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a>
+</header>
+
+<section id="top" data-fx="hero" style="position: relative; perspective: 1200px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px; padding: 40px 0 56px; border-bottom: 1px solid #3A2A5E">
+<div data-fx-deco aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; z-index: 0">
+<div data-depth="1.3" style="position: absolute; left: 29%; top: 18px"><svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" fill="#F4EDE4"></circle><circle cx="64" cy="38" r="36" fill="#160A2E"></circle></svg></div>
+<div data-depth="0.7" style="position: absolute; left: 22%; top: 60%"><span style="display: inline-block; background: #FF5A1F; color: #160A2E; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 15px; padding: 6px 12px; transform: rotate(-6deg)">23:59</span></div>
+<div data-depth="1.8" style="position: absolute; left: 19%; top: 10%"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="3.5" fill="#FF8A5B"></circle></svg></div>
+<div data-depth="0.5" style="position: absolute; left: 52%; top: 2%"><svg width="12" height="12" viewBox="0 0 18 18"><circle cx="9" cy="9" r="3.5" fill="#D9CDEB"></circle></svg></div>
+<div data-depth="2.2" style="position: absolute; left: 40%; top: 42%"><svg width="14" height="14" viewBox="0 0 18 18"><circle cx="9" cy="9" r="3.5" fill="#F4EDE4"></circle></svg></div>
+<div data-depth="1.5" style="position: absolute; left: 7%; top: 90%"><svg width="16" height="16" viewBox="0 0 18 18"><circle cx="9" cy="9" r="3.5" fill="#FF8A5B"></circle></svg></div>
+<div data-depth="0.9" style="position: absolute; left: 96%; top: 94%"><svg width="12" height="12" viewBox="0 0 18 18"><circle cx="9" cy="9" r="3.5" fill="#D9CDEB"></circle></svg></div>
+</div>
+<div data-depth="0.25" data-reveal="180" style="position: relative; z-index: 1; flex: 1 1 200px; max-width: 240px; font-size: 16px; line-height: 1.5; color: #B9A9D6">
+<p style="margin: 0">Concerts, late food, films and talks in Paris. Updated every Monday.</p>
+<div style="width: 32px; height: 2px; background: var(--accent); margin-top: 20px"></div>
+</div>
+<div data-fx="title-wrap" data-reveal="0" style="position: relative; z-index: 1; flex: 999 1 560px; text-align: right; transform-style: preserve-3d">
+<div data-fx="title" style="position: relative">
+<div data-fx-stars aria-hidden="true" style="position: absolute; left: -2%; right: -3%; top: -14%; bottom: -14%; pointer-events: none; z-index: 0">
+<svg class="tw" width="10" height="10" viewBox="0 0 18 18" style="left: 34%; top: 8%; animation-duration: 3.4s; animation-delay: -0s"><circle cx="9" cy="9" r="3.5" fill="#FFE7C2"></circle></svg>
+<svg class="tw" width="6" height="6" viewBox="0 0 18 18" style="left: 41%; top: 62%; animation-duration: 2.6s; animation-delay: -0.8s"><circle cx="9" cy="9" r="5" fill="#D9CDEB"></circle></svg>
+<svg class="tw" width="15" height="15" viewBox="0 0 18 18" style="left: 47%; top: 18%; animation-duration: 4.2s; animation-delay: -1.2s"><circle cx="9" cy="9" r="3.5" fill="#FF8A5B"></circle></svg>
+<svg class="tw" width="7" height="7" viewBox="0 0 18 18" style="left: 52%; top: 84%; animation-duration: 3s; animation-delay: -2.1s"><circle cx="9" cy="9" r="3.5" fill="#FFE7C2"></circle></svg>
+<svg class="tw" width="6" height="6" viewBox="0 0 18 18" style="left: 58%; top: 4%; animation-duration: 2.4s; animation-delay: -0.4s"><circle cx="9" cy="9" r="5" fill="#F4EDE4"></circle></svg>
+<svg class="tw" width="11" height="11" viewBox="0 0 18 18" style="left: 63%; top: 48%; animation-duration: 3.8s; animation-delay: -1.7s"><circle cx="9" cy="9" r="3.5" fill="#FFE7C2"></circle></svg>
+<svg class="tw" width="5" height="5" viewBox="0 0 18 18" style="left: 68%; top: 92%; animation-duration: 2.8s; animation-delay: -0.2s"><circle cx="9" cy="9" r="5" fill="#FF8A5B"></circle></svg>
+<svg class="tw" width="8" height="8" viewBox="0 0 18 18" style="left: 72%; top: 10%; animation-duration: 3.1s; animation-delay: -2.6s"><circle cx="9" cy="9" r="3.5" fill="#D9CDEB"></circle></svg>
+<svg class="tw" width="17" height="17" viewBox="0 0 18 18" style="left: 77%; top: 58%; animation-duration: 4.6s; animation-delay: -0.6s"><circle cx="9" cy="9" r="3.5" fill="#FFE7C2"></circle></svg>
+<svg class="tw" width="6" height="6" viewBox="0 0 18 18" style="left: 82%; top: 26%; animation-duration: 2.2s; animation-delay: -1.4s"><circle cx="9" cy="9" r="5" fill="#FF8A5B"></circle></svg>
+<svg class="tw" width="10" height="10" viewBox="0 0 18 18" style="left: 86%; top: 80%; animation-duration: 3.6s; animation-delay: -2.9s"><circle cx="9" cy="9" r="3.5" fill="#F4EDE4"></circle></svg>
+<svg class="tw" width="13" height="13" viewBox="0 0 18 18" style="left: 90%; top: 2%; animation-duration: 4s; animation-delay: -1s"><circle cx="9" cy="9" r="3.5" fill="#FFE7C2"></circle></svg>
+<svg class="tw" width="6" height="6" viewBox="0 0 18 18" style="left: 94%; top: 44%; animation-duration: 2.7s; animation-delay: -2.3s"><circle cx="9" cy="9" r="5" fill="#D9CDEB"></circle></svg>
+<svg class="tw" width="8" height="8" viewBox="0 0 18 18" style="left: 98%; top: 70%; animation-duration: 3.3s; animation-delay: -0.9s"><circle cx="9" cy="9" r="3.5" fill="#FF8A5B"></circle></svg>
+<svg class="tw" width="4" height="4" viewBox="0 0 18 18" style="left: 56%; top: 30%; animation-duration: 2.1s; animation-delay: -1.9s"><circle cx="9" cy="9" r="5" fill="#F4EDE4"></circle></svg>
+<svg class="tw" width="4" height="4" viewBox="0 0 18 18" style="left: 88%; top: 52%; animation-duration: 2.5s; animation-delay: -0.3s"><circle cx="9" cy="9" r="5" fill="#FFE7C2"></circle></svg>
+<svg class="tw" width="8" height="8" viewBox="0 0 18 18" style="left: 44%; top: 40%; animation-duration: 3.5s; animation-delay: -2.4s"><circle cx="9" cy="9" r="3.5" fill="#FFE7C2"></circle></svg>
+<svg class="tw" width="5" height="5" viewBox="0 0 18 18" style="left: 66%; top: 74%; animation-duration: 2.3s; animation-delay: -1.1s"><circle cx="9" cy="9" r="5" fill="#F4EDE4"></circle></svg>
+<span class="shoot" style="right: 4%; top: 6%"></span>
+</div>
+<h1 style="position: relative; z-index: 1; margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(110px, 19vw, 300px); line-height: 0.86; letter-spacing: -0.01em; color: #F4EDE4">MINUIT</h1>
+</div>
+<div data-depth="0.4" style="display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 28px; margin-top: 24px">
+<p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(36px, 4.4vw, 60px); line-height: 1; text-align: left">Paris after dark</p>
+<div style="width: 1px; height: 48px; background: #5A4A7E"></div>
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 15px; line-height: 1.8; text-align: left; color: #B9A9D6">Week 51<br>14–20 Dec 2026</p>
+</div>
+</div>
+</section>
+
+<section id="tonight" style="padding: 64px 0 40px">
+<div data-reveal style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 40px">
+<h2 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(40px, 4.5vw, 64px); line-height: 1">FRIDAY ROUTE</h2>
+<p style="margin: 0; font-size: 16px; color: #B9A9D6">Dinner at 21:00, last film at 01:30.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+
+<a href="#agenda" class="card" data-reveal="0" style="flex: 1 1 260px; display: block; transform: rotate(-2deg); color: #F4EDE4">
+<div style="position: relative; height: 340px; background: #2B1352; overflow: hidden">
+<svg data-fx="poster" viewBox="0 0 300 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; left: 0; top: -8%; width: 100%; height: 116%">
+<rect x="40" y="70" width="220" height="74" rx="10" fill="none" stroke="#FF5A1F" stroke-width="4"></rect>
+<rect x="48" y="78" width="204" height="58" rx="6" fill="none" stroke="#FF5A1F" stroke-width="1" opacity="0.5"></rect>
+<text x="150" y="124" text-anchor="middle" font-family="Anton, sans-serif" font-size="40" letter-spacing="6" fill="#FF8A5B">OPEN LATE</text>
+<path d="M70 230 h160 a80 80 0 0 1 -160 0z" fill="#F4EDE4"></path>
+<path d="M100 196 c-10 -14 10 -20 0 -36 M150 196 c-10 -14 10 -20 0 -36 M200 196 c-10 -14 10 -20 0 -36" fill="none" stroke="#B9A9D6" stroke-width="3" stroke-linecap="round"></path>
+<path d="M210 250 L272 176 M222 254 L284 182" stroke="#FF5A1F" stroke-width="5" stroke-linecap="round"></path>
+</svg>
+<span style="position: absolute; top: 18px; left: 16px; background: var(--accent); color: #160A2E; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 15px; padding: 6px 12px; transform: rotate(-4deg)">21:00</span>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding-top: 16px">
+<div>
+<h3 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: 24px; letter-spacing: 0.03em">LATE BITES</h3>
+<p style="margin: 6px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 15px; color: #B9A9D6">Belleville</p>
+</div>
+<svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5"></path></svg>
+</div>
+</a>
+
+<a href="#agenda" class="card" data-reveal="90" style="flex: 1 1 260px; display: block; transform: rotate(1.5deg); margin-top: 24px; color: #F4EDE4">
+<div style="position: relative; height: 340px; background: #FF5A1F; overflow: hidden">
+<svg data-fx="poster" viewBox="0 0 300 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; left: 0; top: -8%; width: 100%; height: 116%">
+<circle cx="150" cy="190" r="120" fill="#160A2E"></circle>
+<circle cx="150" cy="190" r="100" fill="none" stroke="#3A2A5E" stroke-width="1"></circle>
+<circle cx="150" cy="190" r="84" fill="none" stroke="#3A2A5E" stroke-width="1"></circle>
+<circle cx="150" cy="190" r="68" fill="none" stroke="#3A2A5E" stroke-width="1"></circle>
+<circle cx="150" cy="190" r="38" fill="#F4EDE4"></circle>
+<circle cx="150" cy="190" r="5" fill="#160A2E"></circle>
+<path d="M268 40 L268 120 L196 176" fill="none" stroke="#F4EDE4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="268" cy="40" r="12" fill="#F4EDE4"></circle>
+</svg>
+<span style="position: absolute; top: 18px; left: 16px; background: #160A2E; color: #F4EDE4; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 15px; padding: 6px 12px; transform: rotate(-4deg)">22:30</span>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding-top: 16px">
+<div>
+<h3 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: 24px; letter-spacing: 0.03em">LIVE JAZZ</h3>
+<p style="margin: 6px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 15px; color: #B9A9D6">Pigalle</p>
+</div>
+<svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5"></path></svg>
+</div>
+</a>
+
+<a href="#agenda" class="card" data-reveal="180" style="flex: 1 1 260px; display: block; transform: rotate(-1deg); margin-top: 48px; color: #F4EDE4">
+<div style="position: relative; height: 340px; background: #3A1A6E; overflow: hidden">
+<svg data-fx="poster" viewBox="0 0 300 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; left: 0; top: -8%; width: 100%; height: 116%">
+<circle cx="220" cy="90" r="34" fill="#F4EDE4"></circle>
+<circle cx="234" cy="80" r="30" fill="#3A1A6E"></circle>
+<path d="M0 150 Q75 190 150 160 T300 170" fill="none" stroke="#B9A9D6" stroke-width="1.5"></path>
+<circle cx="30" cy="164" r="5" fill="#FF8A5B"></circle><circle cx="80" cy="176" r="5" fill="#FF8A5B"></circle><circle cx="130" cy="166" r="5" fill="#FF8A5B"></circle><circle cx="185" cy="152" r="5" fill="#FF8A5B"></circle><circle cx="240" cy="160" r="5" fill="#FF8A5B"></circle><circle cx="285" cy="170" r="5" fill="#FF8A5B"></circle>
+<path d="M0 340 V250 H30 V220 H60 V262 H82 V200 H96 V180 H110 V200 H124 V240 H160 V214 H190 V252 H210 V196 H236 V230 H260 V206 H300 V340 Z" fill="#160A2E"></path>
+<rect x="88" y="214" width="6" height="8" fill="#FF8A5B"></rect><rect x="196" y="210" width="6" height="8" fill="#FF8A5B"></rect><rect x="40" y="236" width="6" height="8" fill="#FF8A5B"></rect><rect x="270" y="220" width="6" height="8" fill="#FF8A5B"></rect>
+</svg>
+<span style="position: absolute; top: 18px; left: 16px; background: var(--accent); color: #160A2E; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 15px; padding: 6px 12px; transform: rotate(-4deg)">00:15</span>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding-top: 16px">
+<div>
+<h3 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: 24px; letter-spacing: 0.03em">ROOFTOP VINYL</h3>
+<p style="margin: 6px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 15px; color: #B9A9D6">Canal de l'Ourcq</p>
+</div>
+<svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5"></path></svg>
+</div>
+</a>
+
+<a href="#agenda" class="card" data-reveal="270" style="flex: 1 1 260px; display: block; transform: rotate(2deg); margin-top: 16px; color: #F4EDE4">
+<div style="position: relative; height: 340px; background: #F4EDE4; overflow: hidden">
+<svg data-fx="poster" viewBox="0 0 300 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; left: 0; top: -8%; width: 100%; height: 116%">
+<rect x="0" y="0" width="34" height="340" fill="#160A2E"></rect>
+<rect x="9" y="14" width="16" height="12" fill="#F4EDE4"></rect><rect x="9" y="54" width="16" height="12" fill="#F4EDE4"></rect><rect x="9" y="94" width="16" height="12" fill="#F4EDE4"></rect><rect x="9" y="134" width="16" height="12" fill="#F4EDE4"></rect><rect x="9" y="174" width="16" height="12" fill="#F4EDE4"></rect><rect x="9" y="214" width="16" height="12" fill="#F4EDE4"></rect><rect x="9" y="254" width="16" height="12" fill="#F4EDE4"></rect><rect x="9" y="294" width="16" height="12" fill="#F4EDE4"></rect>
+<rect x="64" y="86" width="210" height="130" fill="#160A2E"></rect>
+<rect x="74" y="96" width="190" height="110" fill="none" stroke="#FF5A1F" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"></rect>
+<text x="169" y="140" text-anchor="middle" font-family="Anton, sans-serif" font-size="26" letter-spacing="3" fill="#F4EDE4">LAST SHOW</text>
+<text x="169" y="186" text-anchor="middle" font-family="Anton, sans-serif" font-size="38" letter-spacing="2" fill="#FF5A1F">DOUBLE BILL</text>
+<path d="M90 216 L90 300 M248 216 L248 300" stroke="#160A2E" stroke-width="6"></path>
+</svg>
+<span style="position: absolute; top: 18px; right: 16px; background: var(--accent); color: #160A2E; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 15px; padding: 6px 12px; transform: rotate(-4deg)">01:30</span>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding-top: 16px">
+<div>
+<h3 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: 24px; letter-spacing: 0.03em">LATE SCREENING</h3>
+<p style="margin: 6px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 15px; color: #B9A9D6">Saint-Ouen</p>
+</div>
+<svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5"></path></svg>
+</div>
+</a>
+
+</div>
+</section>
+
+<section id="swipe" style="padding: 64px 0 24px">
+<div data-reveal style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 32px">
+<div>
+<h2 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(48px, 6vw, 88px); line-height: 0.95">PICK YOUR NIGHT</h2>
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<p aria-live="polite" style="margin: 0 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 15px; color: #B9A9D6"><span id="slide-label">01 / 05</span></p>
+<button type="button" id="slide-prev" data-magnetic aria-label="Previous event" style="display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 999px; border: 1px solid #5A4A7E; background: transparent; color: #F4EDE4"><svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M22 6H2M7 1L2 6l5 5"></path></svg></button>
+<button type="button" id="slide-next" data-magnetic aria-label="Next event" style="display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 999px; border: 1px solid #5A4A7E; background: transparent; color: #F4EDE4"><svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></button>
+</div>
+</div>
+<div data-fx="viewport" data-reveal="120" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Featured events. Drag, swipe or use the arrow keys." style="overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; padding: 4px 0">
+<div data-fx="track" style="display: flex; gap: 24px; will-change: transform">
+<article data-fx="slide" aria-roledescription="slide" aria-label="1 of 5" style="flex: 0 0 min(920px, 86%); display: flex; flex-wrap: wrap; background: #21113F; border: 1px solid #3A2A5E">
+<div data-fx="media" style="position: relative; flex: 1 1 400px; min-height: 420px; overflow: hidden; background: #2B1352">
+<svg data-fx="slide-art" viewBox="0 0 300 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; left: -8%; top: 0; width: 116%; height: 100%">
+<rect x="40" y="70" width="220" height="74" rx="10" fill="none" stroke="#FF5A1F" stroke-width="4"></rect>
+<text x="150" y="124" text-anchor="middle" font-family="Anton, sans-serif" font-size="40" letter-spacing="6" fill="#FF8A5B">OPEN LATE</text>
+<path d="M70 230 h160 a80 80 0 0 1 -160 0z" fill="#F4EDE4"></path>
+<path d="M100 196 c-10 -14 10 -20 0 -36 M150 196 c-10 -14 10 -20 0 -36 M200 196 c-10 -14 10 -20 0 -36" fill="none" stroke="#B9A9D6" stroke-width="3" stroke-linecap="round"></path>
+<path d="M210 250 L272 176 M222 254 L284 182" stroke="#FF5A1F" stroke-width="5" stroke-linecap="round"></path>
+</svg>
+<img class="slide-photo" src="images/event-1.jpg" alt="Dumpling Night Market" loading="lazy" draggable="false" onerror="this.remove()">
+<span style="position: absolute; top: 18px; left: 16px; background: var(--accent); color: #160A2E; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 15px; padding: 6px 12px; transform: rotate(-4deg)">21:00</span>
+</div>
+<div style="flex: 1 1 320px; box-sizing: border-box; padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; gap: 18px; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 15px; color: #B9A9D6">Fri 18 Dec, 21:00</p>
+<h3 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(34px, 3.4vw, 48px); line-height: 1; letter-spacing: 0.01em">DUMPLING NIGHT MARKET</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #D9CDEB">Twelve food stalls in a covered courtyard. Dumplings from €4.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; padding-top: 18px; border-top: 1px solid #3A2A5E">
+<div>
+<p style="margin: 0; font-size: 16px; font-weight: 700">Le Comptoir Tardif</p>
+<p style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 15px; color: #B9A9D6">Belleville, €12</p>
+</div>
+<a href="#agenda" data-magnetic style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border: 1px solid #F4EDE4; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-size: 15px">See in agenda <svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a>
+</div>
+</div>
+</article>
+<article data-fx="slide" aria-roledescription="slide" aria-label="2 of 5" style="flex: 0 0 min(920px, 86%); display: flex; flex-wrap: wrap; background: #21113F; border: 1px solid #3A2A5E">
+<div data-fx="media" style="position: relative; flex: 1 1 400px; min-height: 420px; overflow: hidden; background: #FF5A1F">
+<svg data-fx="slide-art" viewBox="0 0 300 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; left: -8%; top: 0; width: 116%; height: 100%">
+<circle cx="150" cy="190" r="120" fill="#160A2E"></circle>
+<circle cx="150" cy="190" r="96" fill="none" stroke="#3A2A5E" stroke-width="1"></circle>
+<circle cx="150" cy="190" r="72" fill="none" stroke="#3A2A5E" stroke-width="1"></circle>
+<circle cx="150" cy="190" r="38" fill="#F4EDE4"></circle>
+<circle cx="150" cy="190" r="5" fill="#160A2E"></circle>
+<path d="M268 40 L268 120 L196 176" fill="none" stroke="#F4EDE4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<img class="slide-photo" src="images/event-2.jpg" alt="Late jazz with Trio Nocturne" loading="lazy" draggable="false" onerror="this.remove()">
+<span style="position: absolute; top: 18px; left: 16px; background: #160A2E; color: #F4EDE4; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 15px; padding: 6px 12px; transform: rotate(-4deg)">22:30</span>
+</div>
+<div style="flex: 1 1 320px; box-sizing: border-box; padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; gap: 18px; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 15px; color: #B9A9D6">Fri 18 Dec, 22:30</p>
+<h3 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(34px, 3.4vw, 48px); line-height: 1; letter-spacing: 0.01em">LATE JAZZ: TRIO NOCTURNE</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #D9CDEB">Forty seats in a stone cellar. Two sets, at 22:30 and midnight.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; padding-top: 18px; border-top: 1px solid #3A2A5E">
+<div>
+<p style="margin: 0; font-size: 16px; font-weight: 700">Cave Basse</p>
+<p style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 15px; color: #B9A9D6">Pigalle, €15</p>
+</div>
+<a href="#agenda" data-magnetic style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border: 1px solid #F4EDE4; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-size: 15px">See in agenda <svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a>
+</div>
+</div>
+</article>
+<article data-fx="slide" aria-roledescription="slide" aria-label="3 of 5" style="flex: 0 0 min(920px, 86%); display: flex; flex-wrap: wrap; background: #21113F; border: 1px solid #3A2A5E">
+<div data-fx="media" style="position: relative; flex: 1 1 400px; min-height: 420px; overflow: hidden; background: #3A1A6E">
+<svg data-fx="slide-art" viewBox="0 0 300 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; left: -8%; top: 0; width: 116%; height: 100%">
+<circle cx="220" cy="90" r="34" fill="#F4EDE4"></circle>
+<circle cx="234" cy="80" r="30" fill="#3A1A6E"></circle>
+<path d="M0 150 Q75 190 150 160 T300 170" fill="none" stroke="#B9A9D6" stroke-width="1.5"></path>
+<circle cx="30" cy="164" r="5" fill="#FF8A5B"></circle><circle cx="80" cy="176" r="5" fill="#FF8A5B"></circle><circle cx="130" cy="166" r="5" fill="#FF8A5B"></circle><circle cx="185" cy="152" r="5" fill="#FF8A5B"></circle><circle cx="240" cy="160" r="5" fill="#FF8A5B"></circle>
+<path d="M0 340 V250 H30 V220 H60 V262 H82 V200 H96 V180 H110 V200 H124 V240 H160 V214 H190 V252 H210 V196 H236 V230 H260 V206 H300 V340 Z" fill="#160A2E"></path>
+</svg>
+<img class="slide-photo" src="images/event-3.jpg" alt="Rooftop vinyl and mulled wine" loading="lazy" draggable="false" onerror="this.remove()">
+<span style="position: absolute; top: 18px; left: 16px; background: var(--accent); color: #160A2E; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 15px; padding: 6px 12px; transform: rotate(-4deg)">00:15</span>
+</div>
+<div style="flex: 1 1 320px; box-sizing: border-box; padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; gap: 18px; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 15px; color: #B9A9D6">Sat 19 Dec, 00:15</p>
+<h3 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(34px, 3.4vw, 48px); line-height: 1; letter-spacing: 0.01em">ROOFTOP VINYL &AMP; MULLED WINE</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #D9CDEB">Two DJs on the roof of an old warehouse by the canal. Blankets are provided.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; padding-top: 18px; border-top: 1px solid #3A2A5E">
+<div>
+<p style="margin: 0; font-size: 16px; font-weight: 700">Toit 19</p>
+<p style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 15px; color: #B9A9D6">Canal de l'Ourcq, Free</p>
+</div>
+<a href="#agenda" data-magnetic style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border: 1px solid #F4EDE4; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-size: 15px">See in agenda <svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a>
+</div>
+</div>
+</article>
+<article data-fx="slide" aria-roledescription="slide" aria-label="4 of 5" style="flex: 0 0 min(920px, 86%); display: flex; flex-wrap: wrap; background: #21113F; border: 1px solid #3A2A5E">
+<div data-fx="media" style="position: relative; flex: 1 1 400px; min-height: 420px; overflow: hidden; background: #F4EDE4">
+<svg data-fx="slide-art" viewBox="0 0 300 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; left: -8%; top: 0; width: 116%; height: 100%">
+<rect x="0" y="0" width="34" height="340" fill="#160A2E"></rect>
+<rect x="9" y="34" width="16" height="12" fill="#F4EDE4"></rect><rect x="9" y="94" width="16" height="12" fill="#F4EDE4"></rect><rect x="9" y="154" width="16" height="12" fill="#F4EDE4"></rect><rect x="9" y="214" width="16" height="12" fill="#F4EDE4"></rect><rect x="9" y="274" width="16" height="12" fill="#F4EDE4"></rect>
+<rect x="64" y="96" width="210" height="130" fill="#160A2E"></rect>
+<text x="169" y="150" text-anchor="middle" font-family="Anton, sans-serif" font-size="26" letter-spacing="3" fill="#F4EDE4">LAST SHOW</text>
+<text x="169" y="196" text-anchor="middle" font-family="Anton, sans-serif" font-size="38" letter-spacing="2" fill="#FF5A1F">DOUBLE BILL</text>
+</svg>
+<img class="slide-photo" src="images/event-4.jpg" alt="Midnight double bill" loading="lazy" draggable="false" onerror="this.remove()">
+<span style="position: absolute; top: 18px; left: 16px; background: var(--accent); color: #160A2E; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 15px; padding: 6px 12px; transform: rotate(-4deg)">01:30</span>
+</div>
+<div style="flex: 1 1 320px; box-sizing: border-box; padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; gap: 18px; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 15px; color: #B9A9D6">Sat 19 Dec, 01:30</p>
+<h3 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(34px, 3.4vw, 48px); line-height: 1; letter-spacing: 0.01em">MIDNIGHT DOUBLE BILL</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #D9CDEB">Two 1940s noir films on 35 mm, with a short break in between.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; padding-top: 18px; border-top: 1px solid #3A2A5E">
+<div>
+<p style="margin: 0; font-size: 16px; font-weight: 700">Ciné Minuit</p>
+<p style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 15px; color: #B9A9D6">Saint-Ouen, €9</p>
+</div>
+<a href="#agenda" data-magnetic style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border: 1px solid #F4EDE4; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-size: 15px">See in agenda <svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a>
+</div>
+</div>
+</article>
+<article data-fx="slide" aria-roledescription="slide" aria-label="5 of 5" style="flex: 0 0 min(920px, 86%); display: flex; flex-wrap: wrap; background: #21113F; border: 1px solid #3A2A5E">
+<div data-fx="media" style="position: relative; flex: 1 1 400px; min-height: 420px; overflow: hidden; background: #8A3B1E">
+<svg data-fx="slide-art" viewBox="0 0 300 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; left: -8%; top: 0; width: 116%; height: 100%">
+<ellipse cx="150" cy="290" rx="110" ry="18" fill="#5E2610"></ellipse>
+<path d="M112 120 C112 150 92 170 92 210 C92 260 120 286 150 286 C180 286 208 260 208 210 C208 170 188 150 188 120 Z" fill="#F4EDE4"></path>
+<rect x="106" y="108" width="88" height="16" rx="4" fill="#F4EDE4"></rect>
+<path d="M98 214 H202 M102 236 H198" stroke="#FF5A1F" stroke-width="4"></path>
+<circle cx="240" cy="70" r="6" fill="#FF8A5B"></circle><circle cx="60" cy="90" r="4" fill="#F4EDE4"></circle>
+</svg>
+<img class="slide-photo" src="images/event-5.jpg" alt="Pottery After Hours" loading="lazy" draggable="false" onerror="this.remove()">
+<span style="position: absolute; top: 18px; left: 16px; background: var(--accent); color: #160A2E; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 15px; padding: 6px 12px; transform: rotate(-4deg)">19:30</span>
+</div>
+<div style="flex: 1 1 320px; box-sizing: border-box; padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; gap: 18px; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 15px; color: #B9A9D6">Tue 15 Dec, 19:30</p>
+<h3 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(34px, 3.4vw, 48px); line-height: 1; letter-spacing: 0.01em">POTTERY AFTER HOURS</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #D9CDEB">A two-hour wheel class. Clay and firing are included, and your piece is ready ten days later.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; padding-top: 18px; border-top: 1px solid #3A2A5E">
+<div>
+<p style="margin: 0; font-size: 16px; font-weight: 700">Atelier Terre</p>
+<p style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 15px; color: #B9A9D6">Oberkampf, €35</p>
+</div>
+<a href="#agenda" data-magnetic style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border: 1px solid #F4EDE4; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-size: 15px">See in agenda <svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a>
+</div>
+</div>
+</article>
+</div>
+</div>
+<div style="display: flex; gap: 6px; margin-top: 24px">
+<button type="button" class="dot" data-go="0" aria-label="Go to event 1"><span></span></button>
+<button type="button" class="dot" data-go="1" aria-label="Go to event 2"><span></span></button>
+<button type="button" class="dot" data-go="2" aria-label="Go to event 3"><span></span></button>
+<button type="button" class="dot" data-go="3" aria-label="Go to event 4"><span></span></button>
+<button type="button" class="dot" data-go="4" aria-label="Go to event 5"><span></span></button>
+</div>
+</section>
+
+<section id="agenda" style="padding: 72px 0 40px">
+<div data-reveal style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 28px">
+<div>
+<h2 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(48px, 6vw, 88px); line-height: 0.95">THIS WEEK</h2>
+</div>
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 15px; color: #B9A9D6"><span id="count-label">8 events</span>, <span id="saved-label" style="color: var(--accent)">0 saved</span></p>
+</div>
+
+<div id="chips" data-reveal="100" role="group" aria-label="Filter by category" style="display: flex; flex-wrap: wrap; gap: 10px; padding: 20px 0; border-top: 1px solid #3A2A5E; border-bottom: 1px solid #3A2A5E">
+<!-- filled by script -->
+</div>
+
+<div id="events">
+<!-- filled by script -->
+</div>
+</section>
+
+<section id="newsletter" data-reveal style="margin: 56px 0 0; padding: clamp(32px, 5vw, 64px); background: var(--accent); color: #160A2E; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px">
+<div style="flex: 1 1 380px">
+<h2 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(44px, 5vw, 72px); line-height: 0.95">THE THURSDAY LIST</h2>
+<p style="margin: 14px 0 0; font-size: 19px; line-height: 1.4">Ten plans for the weekend, sent every Thursday.</p>
+</div>
+<form style="flex: 1 1 380px; display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 8px">
+<label for="nl-email" style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 500">Email</label>
+<input id="nl-email" type="email" placeholder="you@example.com" style="min-height: 52px; padding: 0 18px; border: 0; border-radius: 999px; background: #160A2E; color: #F4EDE4; font-family: 'Space Grotesk', sans-serif; font-size: 16px">
+</div>
+<button type="button" data-magnetic style="min-height: 52px; padding: 0 28px; border: 2px solid #160A2E; border-radius: 999px; background: transparent; color: #160A2E; font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 500">Subscribe</button>
+</form>
+</section>
+
+<footer style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 40px 0 48px; font-family: 'Space Grotesk', sans-serif; font-size: 15px; color: #B9A9D6">
+<p style="margin: 0"><span style="font-family: Anton, sans-serif; font-size: 18px; letter-spacing: 0.04em; color: #F4EDE4">MINUIT.</span></p>
+<p style="margin: 0">Concept project. All venues and events are fictional.</p>
+</footer>
+
+</div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var EVENTS = [
+    { id: 'e1', day: 'Tue', date: '15', time: '19:30', title: 'Pottery After Hours', venue: 'Atelier Terre', area: 'Oberkampf', cat: 'Workshops', price: '€35' },
+    { id: 'e2', day: 'Wed', date: '16', time: '20:00', title: 'Silent Book Club', venue: 'Librairie du Soir', area: 'Le Marais', cat: 'Talks', price: 'Free' },
+    { id: 'e3', day: 'Thu', date: '17', time: '22:00', title: 'Night Run along the Seine (8 km)', venue: 'Meet at Pont Neuf', area: '1er', cat: 'Outdoors', price: 'Free' },
+    { id: 'e4', day: 'Fri', date: '18', time: '21:00', title: 'Dumpling Night Market', venue: 'Le Comptoir Tardif', area: 'Belleville', cat: 'Food', price: '€12' },
+    { id: 'e5', day: 'Fri', date: '18', time: '22:30', title: 'Late Jazz Session: Trio Nocturne', venue: 'Cave Basse', area: 'Pigalle', cat: 'Music', price: '€15' },
+    { id: 'e6', day: 'Sat', date: '19', time: '00:15', title: 'Rooftop Vinyl & Mulled Wine', venue: 'Toit 19', area: "Canal de l'Ourcq", cat: 'Music', price: 'Free' },
+    { id: 'e7', day: 'Sat', date: '19', time: '01:30', title: 'Midnight Double Bill: Two Noir Classics', venue: 'Ciné Minuit', area: 'Saint-Ouen', cat: 'Cinema', price: '€9' },
+    { id: 'e8', day: 'Sun', date: '20', time: '19:00', title: 'Natural Wine & Small Plates Supper', venue: 'Table Basse', area: 'Batignolles', cat: 'Food', price: '€28' }
+  ];
+  var CATS = ['All', 'Music', 'Food', 'Cinema', 'Talks', 'Workshops', 'Outdoors'];
+  var filter = 'All';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem('minuit-saved') || '{}') || {}; } catch (e) { saved = {}; }
+
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function bookmark() {
+    var s = document.createElementNS(SVGNS, 'svg'); s.setAttribute('width', '12'); s.setAttribute('height', '14'); s.setAttribute('viewBox', '0 0 12 14'); s.setAttribute('aria-hidden', 'true');
+    var p = document.createElementNS(SVGNS, 'path'); p.setAttribute('d', 'M1 1h10v12L6 9.5 1 13z'); s.appendChild(p); return s;
+  }
+
+  /* ---------- Agenda: filters + save ---------- */
+  var chipsBox = document.getElementById('chips');
+  var eventsBox = document.getElementById('events');
+  function renderChips() {
+    chipsBox.textContent = '';
+    CATS.forEach(function (c) {
+      var b = el('button', 'chip', c); b.type = 'button';
+      b.setAttribute('aria-pressed', String(c === filter));
+      b.addEventListener('click', function () { filter = c; renderChips(); renderEvents(); });
+      chipsBox.appendChild(b);
+    });
+  }
+  function renderEvents() {
+    var list = EVENTS.filter(function (e) { return filter === 'All' || e.cat === filter; });
+    eventsBox.textContent = '';
+    if (!list.length) eventsBox.appendChild(el('p', 'empty', 'Nothing in this category this week.'));
+    list.forEach(function (e) {
+      var row = el('article', 'row');
+      var d = el('div', 'row-date'); d.appendChild(el('p', 'row-day', e.day)); d.appendChild(el('p', 'row-num', e.date)); row.appendChild(d);
+      row.appendChild(el('p', 'row-time', e.time));
+      var m = el('div', 'row-main'); m.appendChild(el('h3', null, e.title)); m.appendChild(el('p', null, e.venue + ', ' + e.area)); row.appendChild(m);
+      row.appendChild(el('span', 'row-cat', e.cat));
+      row.appendChild(el('p', 'row-price', e.price));
+      var on = !!saved[e.id];
+      var b = el('button', 'save'); b.type = 'button'; b.setAttribute('aria-pressed', String(on));
+      b.setAttribute('aria-label', (on ? 'Remove ' : 'Save ') + e.title);
+      b.appendChild(bookmark()); b.appendChild(document.createTextNode(on ? 'Saved' : 'Save'));
+      b.addEventListener('click', function () {
+        saved[e.id] = !saved[e.id];
+        try { localStorage.setItem('minuit-saved', JSON.stringify(saved)); } catch (err) {}
+        renderEvents();
+      });
+      row.appendChild(b);
+      row.style.animationDelay = (eventsBox.children.length * 45) + 'ms';
+      eventsBox.appendChild(row);
+    });
+    document.getElementById('count-label').textContent = list.length + (list.length === 1 ? ' event' : ' events');
+    var n = Object.keys(saved).filter(function (k) { return saved[k]; }).length;
+    document.getElementById('saved-label').textContent = n + ' saved';
+  }
+  renderChips(); renderEvents();
+
+  /* ---------- Newsletter (demo only) ---------- */
+  var form = document.querySelector('#newsletter form');
+  if (form) {
+    var btn = form.querySelector('button'); var input = form.querySelector('input');
+    btn.addEventListener('click', function () {
+      if (!input.value || !input.checkValidity()) { input.focus(); input.reportValidity(); return; }
+      btn.textContent = 'Subscribed'; input.value = '';
+    });
+  }
+
+  /* ---------- Effects: swipe, liquid distortion, 3D parallax ---------- */
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var root = document.querySelector('[data-fx-root]');
+
+  /* ---------- Sticky nav, magnetic buttons, scroll reveal ---------- */
+  var fxExtras = function (root, reduce) {
+    var slice = function (l) { return Array.prototype.slice.call(l); };
+    document.documentElement.classList.add('fx-js');
+
+    // Scroll reveal
+    var rev = slice(root.querySelectorAll('[data-reveal]'));
+    rev.forEach(function (el) {
+      var d = parseInt(el.getAttribute('data-reveal'), 10);
+      if (d) {
+        el.style.transitionDelay = d + 'ms';
+        el.addEventListener('transitionend', function () { el.style.transitionDelay = ''; }, { once: true });
+      }
+    });
+    if (reduce || !('IntersectionObserver' in window)) {
+      rev.forEach(function (el) { el.classList.add('is-in'); });
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+      rev.forEach(function (el) { io.observe(el); });
+    }
+
+    // Magnetic buttons
+    var mags = slice(root.querySelectorAll('[data-magnetic]')).map(function (el) {
+      return { el: el, inner: el.querySelector('svg'), x: 0, y: 0, tx: 0, ty: 0, on: false };
+    });
+    var fine = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+    var release = function () { mags.forEach(function (m) { m.tx = 0; m.ty = 0; }); };
+    if (fine && !reduce) {
+      window.addEventListener('pointermove', function (e) {
+        mags.forEach(function (m) {
+          var r = m.el.getBoundingClientRect();
+          var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+          var reach = Math.max(r.width, r.height) / 2 + 40;
+          if (Math.sqrt(dx * dx + dy * dy) < reach) { m.tx = dx * 0.32; m.ty = dy * 0.4; } else { m.tx = 0; m.ty = 0; }
+        });
+      }, { passive: true });
+      document.addEventListener('mouseleave', release);
+      window.addEventListener('blur', release);
+    }
+
+    // Sticky nav: solid once scrolled, hides going down, comes back going up
+    var nav = root.querySelector('[data-fx="nav"]');
+    var lastY = 0;
+
+    return function () {
+      var y = -root.getBoundingClientRect().top;
+      if (nav) {
+        nav.classList.toggle('nav-solid', y > 30);
+        var dy = y - lastY;
+        if (y < 300) nav.classList.remove('nav-hide');
+        else if (dy > 1) nav.classList.add('nav-hide');
+        else if (dy < -1) nav.classList.remove('nav-hide');
+        if (nav.contains(document.activeElement)) nav.classList.remove('nav-hide');
+        lastY = y;
+      }
+      mags.forEach(function (m) {
+        m.x += (m.tx - m.x) * 0.16; m.y += (m.ty - m.y) * 0.16;
+        if (!m.tx && !m.ty && Math.abs(m.x) < 0.05 && Math.abs(m.y) < 0.05) {
+          if (m.on) { m.el.style.transform = ''; if (m.inner) m.inner.style.transform = ''; m.on = false; }
+          return;
+        }
+        m.on = true;
+        m.el.style.transform = 'translate3d(' + m.x.toFixed(2) + 'px,' + m.y.toFixed(2) + 'px,0)';
+        if (m.inner) m.inner.style.transform = 'translate3d(' + (m.x * 0.35).toFixed(2) + 'px,' + (m.y * 0.35).toFixed(2) + 'px,0)';
+      });
+    };
+  };
+  var extrasTick = fxExtras(root, reduce);
+
+  function q(s) { return root.querySelector(s); }
+  function qa(s) { return Array.prototype.slice.call(root.querySelectorAll(s)); }
+  var els = {
+    hero: q('[data-fx="hero"]'), title: q('[data-fx="title"]'), titleWrap: q('[data-fx="title-wrap"]'),
+    layers: qa('[data-fx="hero"] [data-depth]'), posters: qa('[data-fx="poster"]'),
+    viewport: q('[data-fx="viewport"]'), track: q('[data-fx="track"]'), slides: qa('[data-fx="slide"]'),
+    media: qa('[data-fx="media"]'), slideArt: qa('[data-fx="slide-art"]'),
+    tTurb: q('[data-fx="title-turb"]'), tDisp: q('[data-fx="title-disp"]'),
+    sTurb: q('[data-fx="swipe-turb"]'), sDisp: q('[data-fx="swipe-disp"]')
+  };
+  var fx = { idx: 0, x: 0, lastX: 0, swipeAmt: 0, hoverAmt: 0, hoverEl: null, lastHover: null,
+    mx: 0, my: 0, tx: 0, ty: 0, lastPX: null, lastPY: null, pSpeed: 0, titleAmt: 0, usePointer: false, drag: null, justDragged: false, t: 0 };
+
+  function step() { return els.slides[0] ? els.slides[0].offsetWidth + 24 : 1; }
+  var label = document.getElementById('slide-label');
+  var dots = qa('.dot');
+  function go(i) {
+    i = Math.max(0, Math.min(els.slides.length - 1, i));
+    fx.idx = i;
+    label.textContent = '0' + (i + 1) + ' / 0' + els.slides.length;
+    dots.forEach(function (d, k) { d.setAttribute('aria-current', String(k === i)); });
+    els.slides.forEach(function (s, k) { s.setAttribute('aria-hidden', String(k !== i)); s.inert = k !== i; });
+  }
+  document.getElementById('slide-prev').addEventListener('click', function () { go(fx.idx - 1); });
+  document.getElementById('slide-next').addEventListener('click', function () { go(fx.idx + 1); });
+  dots.forEach(function (d) { d.addEventListener('click', function () { go(+d.getAttribute('data-go')); }); });
+  go(0);
+
+  var vp = els.viewport;
+  vp.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(fx.idx + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(fx.idx - 1); }
+  });
+  vp.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0) return;
+    fx.drag = { x0: e.clientX, y0: e.clientY, start: fx.x, last: e.clientX, lastT: performance.now(), v: 0, moving: false, id: e.pointerId };
+  });
+  vp.addEventListener('pointermove', function (e) {
+    var d = fx.drag; if (!d || e.pointerId !== d.id) return;
+    var dx = e.clientX - d.x0;
+    if (!d.moving) {
+      if (Math.abs(dx) < 6) return;
+      if (Math.abs(e.clientY - d.y0) > Math.abs(dx)) { fx.drag = null; return; }
+      d.moving = true; vp.style.cursor = 'grabbing';
+      try { vp.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    var now = performance.now();
+    d.v = (e.clientX - d.last) / Math.max(1, now - d.lastT);
+    d.last = e.clientX; d.lastT = now;
+    var max = 0, min = -(els.slides.length - 1) * step();
+    var nx = d.start + dx;
+    if (nx > max) nx = max + (nx - max) * 0.35;
+    if (nx < min) nx = min + (nx - min) * 0.35;
+    fx.x = nx;
+  });
+  function end() {
+    var d = fx.drag; if (!d) return; fx.drag = null; vp.style.cursor = 'grab';
+    if (!d.moving) return;
+    fx.justDragged = true; setTimeout(function () { fx.justDragged = false; }, 60);
+    var s = step();
+    var i = Math.round(-(fx.x + d.v * 220) / s);
+    var moved = fx.x - d.start;
+    if (i === fx.idx && Math.abs(moved) > s * 0.12) i = fx.idx + (moved < 0 ? 1 : -1);
+    go(i);
+  }
+  vp.addEventListener('pointerup', end);
+  vp.addEventListener('pointercancel', end);
+  vp.addEventListener('click', function (e) { if (fx.justDragged) { e.preventDefault(); e.stopPropagation(); } }, true);
+  els.media.forEach(function (m) {
+    m.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') fx.hoverEl = m; });
+    m.addEventListener('pointerleave', function () { if (fx.hoverEl === m) fx.hoverEl = null; });
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch') return;
+    fx.usePointer = true;
+    fx.tx = (e.clientX / window.innerWidth) * 2 - 1;
+    fx.ty = (e.clientY / window.innerHeight) * 2 - 1;
+    if (fx.lastPX !== null) fx.pSpeed += Math.hypot(e.clientX - fx.lastPX, e.clientY - fx.lastPY);
+    fx.lastPX = e.clientX; fx.lastPY = e.clientY;
+  }, { passive: true });
+
+  function tick() {
+    requestAnimationFrame(tick);
+    if (document.hidden) return;
+    extrasTick();
+    fx.t += 1 / 60;
+    var vh = window.innerHeight;
+
+    // Swipe track
+    var s = step();
+    if (!fx.drag || !fx.drag.moving) {
+      var target = -fx.idx * s;
+      fx.x += (target - fx.x) * (reduce ? 1 : 0.12);
+      if (Math.abs(target - fx.x) < 0.3) fx.x = target;
+    }
+    var vel = fx.x - fx.lastX; fx.lastX = fx.x;
+    fx.swipeAmt += (Math.min(1, Math.abs(vel) / 28) - fx.swipeAmt) * 0.2;
+    fx.hoverAmt += ((fx.hoverEl ? 1 : 0) - fx.hoverAmt) * 0.08;
+    els.track.style.transform = 'translate3d(' + fx.x.toFixed(2) + 'px,0,0)';
+    els.slides.forEach(function (sl, i) {
+      var off = (fx.x + i * s) / s;
+      var d = Math.min(1, Math.abs(off));
+      sl.style.opacity = (1 - d * 0.5).toFixed(3);
+      if (!reduce) sl.style.transform = 'scale(' + (1 - d * 0.05).toFixed(4) + ')';
+      var art = els.slideArt[i];
+      if (art && !reduce) art.style.transform = 'translate3d(' + (off * -36).toFixed(2) + 'px,0,0)';
+    });
+    // Liquid distortion on the slide pictures
+    var swipeScale = reduce ? 0 : fx.swipeAmt * 70 + fx.hoverAmt * 26;
+    els.sDisp.setAttribute('scale', swipeScale.toFixed(2));
+    els.sTurb.setAttribute('baseFrequency', (0.012 + 0.004 * Math.sin(fx.t * 0.9)).toFixed(4) + ' ' + (0.03 + 0.008 * Math.cos(fx.t * 0.7)).toFixed(4));
+    els.media.forEach(function (m) {
+      var on = !reduce && swipeScale > 0.6 && (fx.swipeAmt > 0.03 || m === fx.hoverEl || (fx.hoverAmt > 0.03 && m === fx.lastHover));
+      m.style.filter = on ? 'url(#fx-liquid-swipe)' : 'none';
+    });
+    if (fx.hoverEl) fx.lastHover = fx.hoverEl;
+
+    // Hero: 3D parallax + liquid title
+    var r = els.hero.getBoundingClientRect();
+    if (!fx.usePointer) { fx.tx = 0; fx.ty = Math.max(-1, Math.min(1, -r.top / Math.max(1, r.height))); }
+    fx.mx += (fx.tx - fx.mx) * 0.07; fx.my += (fx.ty - fx.my) * 0.07;
+    fx.titleAmt += (Math.min(1, fx.pSpeed / 60) - fx.titleAmt) * 0.1; fx.pSpeed *= 0.5;
+    if (r.bottom > 0 && r.top < vh && !reduce) {
+      els.layers.forEach(function (l) {
+        var dep = parseFloat(l.getAttribute('data-depth')) || 0;
+        l.style.transform = 'translate3d(' + (fx.mx * dep * -26).toFixed(2) + 'px,' + (fx.my * dep * -18).toFixed(2) + 'px,0)';
+      });
+      els.titleWrap.style.transform = 'rotateY(' + (fx.mx * 7).toFixed(2) + 'deg) rotateX(' + (fx.my * -5).toFixed(2) + 'deg)';
+      els.tDisp.setAttribute('scale', (5 + 3 * Math.sin(fx.t * 1.3) + fx.titleAmt * 26).toFixed(2));
+      els.tTurb.setAttribute('baseFrequency', (0.006 + 0.002 * Math.sin(fx.t * 0.5)).toFixed(4) + ' ' + (0.018 + 0.005 * Math.cos(fx.t * 0.4)).toFixed(4));
+      els.title.style.filter = 'url(#fx-liquid-title)';
+    }
+
+    // Route posters: scroll parallax inside their frames
+    if (!reduce) els.posters.forEach(function (p) {
+      var box = p.parentNode.getBoundingClientRect();
+      if (box.bottom < 0 || box.top > vh) return;
+      var o = ((box.top + box.height / 2) - vh / 2) * -0.07;
+      o = Math.max(-26, Math.min(26, o));
+      p.style.transform = 'translate3d(0,' + o.toFixed(2) + 'px,0)';
+    });
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
