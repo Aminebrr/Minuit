@@ -1,0 +1,371 @@
+{
+  "edition": {
+    "from": "2026-12-14",
+    "to": "2026-12-20",
+    "checked": "2026-12-12",
+    "next": "2026-12-21"
+  },
+  "plans": [
+    {
+      "id": "hoka-marais",
+      "kind": "run",
+      "title": "Hoka Run Club, Marais",
+      "when": [
+        {
+          "date": "2026-12-14",
+          "time": "19:00"
+        }
+      ],
+      "place": "Hoka store, Le Marais",
+      "area": "Le Marais",
+      "zone": "paris",
+      "price": "Price on the club page",
+      "about": "45 minutes at an easy group pace, starting and finishing at the shop, with snacks back inside afterwards. The Opéra shop runs the same thing on Wednesdays.",
+      "status": "weekly",
+      "url": "https://www.hoka.com/fr/fr/paris-hub.html",
+      "source": {
+        "name": "Le Bonbon, April 2026",
+        "url": "https://en.lebonbon.fr/paris/lifestyle/best-running-clubs-in/"
+      },
+      "map": [
+        552,
+        322
+      ]
+    },
+    {
+      "id": "circle",
+      "kind": "run",
+      "title": "Circle Run Club",
+      "when": [
+        {
+          "date": "2026-12-15",
+          "time": "19:00"
+        }
+      ],
+      "place": "Circle Shop, rue de Marseille",
+      "area": "Paris 10e",
+      "zone": "paris",
+      "price": "Price on the club page",
+      "about": "A coached hour by the canal: warm-up, running drills, then intervals or a threshold block, and a cool-down. Every level is welcome.",
+      "status": "weekly",
+      "url": "https://circlesportswear.com/pages/circle-run-club",
+      "source": {
+        "name": "Le Bonbon, April 2026",
+        "url": "https://en.lebonbon.fr/paris/lifestyle/best-running-clubs-in/"
+      },
+      "map": [
+        566,
+        282
+      ]
+    },
+    {
+      "id": "food-runners",
+      "kind": "run",
+      "title": "Food Runners Club",
+      "when": [
+        {
+          "date": "2026-12-15",
+          "time": "19:30"
+        },
+        {
+          "date": "2026-12-19",
+          "time": "10:00",
+          "label": "Sat or Sun"
+        },
+        {
+          "date": "2026-12-20",
+          "time": "10:00",
+          "label": "Sat or Sun"
+        }
+      ],
+      "place": "Meeting point posted on Instagram",
+      "area": "Paris",
+      "zone": "paris",
+      "price": "Free",
+      "about": "About 7 km that ends at a food address worth knowing: savoury on Tuesday night, sweet at the weekend. Spots open in their Instagram stories at 18:00 on Tuesdays and Sundays and there are 80 per run, so be quick.",
+      "status": "weekly",
+      "url": "https://www.instagram.com/foodrunners.club/",
+      "source": {
+        "name": "Paris Friendly",
+        "url": "https://www.paris-friendly.fr/Run-Eat-Repeat-Food-Runners-Club-sport-rencontres-food-gratuit.html"
+      },
+      "map": null
+    },
+    {
+      "id": "kiin",
+      "kind": "run",
+      "title": "Kiin Paris Run Club",
+      "when": [
+        {
+          "date": "2026-12-16",
+          "time": "19:00"
+        },
+        {
+          "date": "2026-12-20",
+          "time": "09:00"
+        }
+      ],
+      "place": "Peloton Café",
+      "area": "Paris 4e",
+      "zone": "paris",
+      "price": "Price on the club page",
+      "about": "Two meet-ups a week from a café in the 4th, so there is coffee at the end. Sign-up details are on their Instagram.",
+      "status": "weekly",
+      "url": "https://www.instagram.com/we.are.kiin/",
+      "source": {
+        "name": "Le Bonbon, April 2026",
+        "url": "https://en.lebonbon.fr/paris/lifestyle/best-running-clubs-in/"
+      },
+      "map": [
+        540,
+        346
+      ]
+    },
+    {
+      "id": "hoka-opera",
+      "kind": "run",
+      "title": "Hoka Run Club, Opéra",
+      "when": [
+        {
+          "date": "2026-12-16",
+          "time": "19:00"
+        }
+      ],
+      "place": "Hoka store, Opéra",
+      "area": "Opéra",
+      "zone": "paris",
+      "price": "Price on the club page",
+      "about": "The Wednesday version of the Hoka club: 45 minutes of running, then snacks at the shop. Handy if you work near the Grands Boulevards.",
+      "status": "weekly",
+      "url": "https://www.hoka.com/fr/fr/paris-hub.html",
+      "source": {
+        "name": "Le Bonbon, April 2026",
+        "url": "https://en.lebonbon.fr/paris/lifestyle/best-running-clubs-in/"
+      },
+      "map": [
+        452,
+        262
+      ]
+    },
+    {
+      "id": "tillion-book-club",
+      "kind": "read",
+      "title": "Book Club in English",
+      "when": [
+        {
+          "date": "2026-12-15",
+          "time": "14:00–16:00"
+        }
+      ],
+      "place": "Bibliothèque Germaine Tillion, 6 rue du Commandant Schlœsing",
+      "area": "Paris 16e",
+      "zone": "paris",
+      "price": "Free, no booking",
+      "about": "Bring the book you're reading or one you love and talk about it in English. You can read in either language. The library asks people to come once a month because it gets busy.",
+      "status": "confirmed",
+      "url": "https://www.paris.fr/evenements/book-club-in-english-80644",
+      "source": {
+        "name": "paris.fr",
+        "url": "https://www.paris.fr/evenements/book-club-in-english-80644"
+      },
+      "map": [
+        262,
+        338
+      ]
+    },
+    {
+      "id": "offline-club-froufrou",
+      "kind": "unplug",
+      "title": "The Offline Club: Surprise Party",
+      "when": [
+        {
+          "date": "2026-12-16",
+          "time": "19:00"
+        }
+      ],
+      "place": "Froufrou, bookshop café, 103 rue Legendre",
+      "area": "Paris 17e",
+      "zone": "paris",
+      "price": "€9.50, members only",
+      "about": "Phones go into the 'phone hotel' at the door for the evening. This Wednesday edition is for Offline Club members; their open events, like reading parties and puzzle nights, are listed on the same calendar.",
+      "status": "confirmed",
+      "url": "https://luma.com/theofflineclub-paris",
+      "source": {
+        "name": "Oazis listing",
+        "url": "https://oazis.app/en/event/members-only-wednesdays-3-surprise-party-froufrou-paris-paris"
+      },
+      "map": [
+        372,
+        198
+      ]
+    },
+    {
+      "id": "vie-en-jeux",
+      "kind": "play",
+      "title": "Board game night with La Vie en Jeux",
+      "when": [
+        {
+          "date": "2026-12-16",
+          "time": "19:30–00:00"
+        }
+      ],
+      "place": "La Cabane Davout, 37 boulevard Davout",
+      "area": "Paris 20e",
+      "zone": "paris",
+      "price": "Free, no sign-up",
+      "about": "Strategy, party, card or co-op games, short ones and two-hour ones. Come and go when you like, bring your own games, and bring food too: there's a place to heat it up.",
+      "status": "confirmed",
+      "url": "https://www.paris.fr/activites/soirees-jeux-de-societe-11eme-20eme-41824",
+      "source": {
+        "name": "paris.fr",
+        "url": "https://www.paris.fr/activites/soirees-jeux-de-societe-11eme-20eme-41824"
+      },
+      "map": [
+        842,
+        352
+      ]
+    },
+    {
+      "id": "escalier",
+      "kind": "read",
+      "title": "Les rendez-vous de l'Escalier",
+      "when": [
+        {
+          "date": "2026-12-19",
+          "time": "10:30"
+        }
+      ],
+      "place": "Bibliothèque Buffon, 15 bis rue Buffon",
+      "area": "Paris 5e",
+      "zone": "paris",
+      "price": "Free",
+      "about": "A Saturday-morning book chat run by the library, half reading club and half literary café. It's in French, so it's a good one if you're practising.",
+      "status": "confirmed",
+      "url": "https://www.paris.fr/evenements/les-rendez-vous-de-l-escalier-votre-actualite-culturelle-105450",
+      "source": {
+        "name": "paris.fr",
+        "url": "https://www.paris.fr/evenements/les-rendez-vous-de-l-escalier-votre-actualite-culturelle-105450"
+      },
+      "map": [
+        588,
+        432
+      ]
+    },
+    {
+      "id": "tricot-cesaire",
+      "kind": "make",
+      "title": "Knitting circle",
+      "when": [
+        {
+          "date": "2026-12-19",
+          "time": "16:00–18:00"
+        }
+      ],
+      "place": "Bibliothèque Aimé Césaire, 5 rue de Ridder",
+      "area": "Paris 14e",
+      "zone": "paris",
+      "price": "Free, booking required",
+      "about": "Beginners learn their first stitches while others get on with their own projects. Bring a ball of wool and needles. Book by phone on 01 45 41 24 74.",
+      "status": "confirmed",
+      "url": "https://www.paris.fr/evenements/atelier-tricot-42091",
+      "source": {
+        "name": "paris.fr",
+        "url": "https://www.paris.fr/evenements/atelier-tricot-42091"
+      },
+      "map": [
+        418,
+        508
+      ],
+      "art": "yarn"
+    },
+    {
+      "id": "rilke-games",
+      "kind": "play",
+      "title": "Games night at the library",
+      "when": [
+        {
+          "date": "2026-12-19",
+          "time": "18:00–22:00"
+        }
+      ],
+      "place": "Bibliothèque Rainer Maria Rilke, 88 ter boulevard de Port-Royal",
+      "area": "Paris 5e",
+      "zone": "paris",
+      "price": "Free, booking recommended",
+      "about": "Four hours of board games for adults and anyone 16 or over, from games of chance to long strategy ones. Booking is recommended.",
+      "status": "confirmed",
+      "url": "https://www.paris.fr/evenements/soiree-jeux-bibliotheques-du-5eme-arrondissement-a-rainer-maria-rilke-128837",
+      "source": {
+        "name": "paris.fr",
+        "url": "https://www.paris.fr/evenements/soiree-jeux-bibliotheques-du-5eme-arrondissement-a-rainer-maria-rilke-128837"
+      },
+      "map": [
+        500,
+        482
+      ]
+    },
+    {
+      "id": "tournage-amsterdam",
+      "kind": "make",
+      "title": "First go on the potter's wheel",
+      "when": [],
+      "place": "73 rue d'Amsterdam (métro Place de Clichy)",
+      "area": "Paris 8e",
+      "zone": "paris",
+      "price": "See the booking page",
+      "about": "Two hours, six people at most, one wheel each. You learn the basic moves and make one piece of your choice.",
+      "status": "book",
+      "url": "https://www.funbooker.com/fr/annonce/initiation-au-tournage-ceramique-a-paris-8eme/voir",
+      "source": {
+        "name": "Funbooker",
+        "url": "https://www.funbooker.com/fr/annonce/initiation-au-tournage-ceramique-a-paris-8eme/voir"
+      },
+      "map": [
+        432,
+        214
+      ]
+    },
+    {
+      "id": "modelage-gambetta",
+      "kind": "make",
+      "title": "Hand-building clay workshop",
+      "when": [],
+      "place": "10 bis rue Gambetta (métro Croix de Chavaux)",
+      "area": "Montreuil",
+      "zone": "suburbs",
+      "price": "€65",
+      "about": "Two and a half hours on the pinch-pot technique, then time to decorate what you made. No experience needed and aprons are provided. A session needs at least three people to go ahead.",
+      "status": "book",
+      "url": "https://www.funbooker.com/fr/annonce/atelier-de-modelage-a-montreuil-93/voir",
+      "source": {
+        "name": "Funbooker",
+        "url": "https://www.funbooker.com/fr/annonce/atelier-de-modelage-a-montreuil-93/voir"
+      },
+      "map": [
+        906,
+        338
+      ]
+    },
+    {
+      "id": "modelage-galilee",
+      "kind": "make",
+      "title": "Ceramics for two",
+      "when": [],
+      "place": "6 ter rue Galilée (métro Mairie de Montreuil)",
+      "area": "Montreuil",
+      "zone": "suburbs",
+      "price": "€55",
+      "about": "Three hours, two people at most, starting with tea. You try pinching, slabs and coils and leave one to three pieces to be fired.",
+      "status": "book",
+      "url": "https://www.funbooker.com/fr/annonce/initiation-au-modelage-ceramique-a-montreuil-93/voir",
+      "source": {
+        "name": "Funbooker",
+        "url": "https://www.funbooker.com/fr/annonce/initiation-au-modelage-ceramique-a-montreuil-93/voir"
+      },
+      "map": [
+        928,
+        306
+      ]
+    }
+  ]
+}
